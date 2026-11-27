@@ -1,26 +1,10 @@
 [project]
 name = "web-store-backend"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
 authors = [
     { name = "Anatolii Sniehurov", email = "AnatolySneg@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = [
-    "asyncpg>=0.32.0",
-    "fastapi>=0.165.0",
-    "pydantic-settings>=2.16.3",
-    "sqlalchemy>=2.1.9",
-    "uvicorn[standard]>=0.54.0",
-]
-
-[project.scripts]
-web-store-backend = "web_store_backend:main"
-
-[build-system]
-requires = ["uv_build>=0.11.7,<0.12.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
@@ -30,3 +14,18 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
+
+[tool.uv.workspace]
+members = ["platform/*", "services/*"]
+exclude = ["platform/service-template"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
