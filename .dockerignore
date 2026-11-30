@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!platform/
+!services/
+**/__pycache__
+**/.venv
+**/.env
+**/.env.*
