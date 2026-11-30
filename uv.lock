@@ -975,6 +975,12 @@ dev = [
 name = "web-store-common"
 version = "0.1.0"
 source = { editable = "platform/common" }
+dependencies = [
+    { name = "starlette" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "starlette", specifier = ">=1.10.0" }]
 
 [[package]]
 name = "websockets"
