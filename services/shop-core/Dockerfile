@@ -12,22 +12,18 @@ WORKDIR /app
 
 
 ### Dependency manifests only: this layer is cached until dependencies change
-# Copy workspace-level lock files to leverage Docker layer caching
+# Workspace manifest and lock file
 COPY pyproject.toml uv.lock ./
 
-# Copy package metadata for the shared "common" module
 COPY platform/common/pyproject.toml platform/common/
-# Copy package metadata for the shop-core service
 COPY services/shop-core/pyproject.toml services/shop-core/
 
-# Resolve and sync production dependencies for shop-core only, without installing workspace packages
+ # Install locked third-party dependencies, without workspace packages
 RUN uv sync --frozen --no-dev --package shop-core --no-install-workspace
 
 
 ### Source code
-# Copy actual source code for the shared "common" module
 COPY platform/common platform/common
-# Copy actual source code for the shop-core service
 COPY services/shop-core services/shop-core
 
 # Final sync to install local packages from source in non-editable mode
@@ -38,7 +34,7 @@ RUN uv sync --frozen --no-dev --package shop-core --no-editable
 # Final runtime image (no build tools) kept minimal for smaller attack surface
 FROM python:3.14-slim
 
-# Create an unprivileged system user to run the app (no shell, no home directory)
+# Unprivileged system user without a home directory
 RUN useradd --system --no-create-home --uid 10001 app
 
 # Bring the virtual environment built in the previous stage into the runtime image
