@@ -5,6 +5,7 @@ services:
     build: infra/postgres
     image: web-store/postgres:18
     restart: unless-stopped
+    profiles: [core, bench]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set it in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
@@ -21,6 +22,24 @@ services:
       start_period: 10s
     mem_limit: 1g
     memswap_limit: 1g
+
+  shop-core:
+    build:
+      context: .
+      dockerfile: services/shop-core/Dockerfile
+    image: web-store/shop-core:dev
+    restart: unless-stopped
+    profiles: [core, bench]
+    environment:
+      SHOP_CORE_LOG_LEVEL: ${SHOP_CORE_LOG_LEVEL:-INFO}
+      SHOP_CORE_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    ports:
+      - "${SHOP_CORE_BIND:-127.0.0.1}:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    memswap_limit: 256m
 
 volumes:
   postgres-data:
