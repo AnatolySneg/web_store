@@ -1,7 +1,8 @@
 COMPOSE := docker compose --profile core
 DEPLOY_CONTEXT ?= vm
+REMOTE_COMPOSE = docker --context $(DEPLOY_CONTEXT) compose --profile core
 
-.PHONY: up down check deploy-vm
+.PHONY: up down check deploy-vm down-vm
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -15,4 +16,7 @@ check:
 	uv run mypy services platform
 
 deploy-vm:
-	docker --context $(DEPLOY_CONTEXT) compose --profile core up -d --build --wait
+	$(REMOTE_COMPOSE) up -d --build --wait
+
+down-vm:
+	$(REMOTE_COMPOSE) down
